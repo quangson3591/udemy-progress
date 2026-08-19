@@ -71,7 +71,7 @@ function initStars(){document.querySelectorAll('.starbtn').forEach(b=>{paintStar
 document.getElementById('starfilter').addEventListener('click',()=>{const b=document.getElementById('starfilter');document.body.classList.toggle('staronly');const on=document.body.classList.contains('staronly');b.textContent=on?'✕ Show all':'★ Starred only';applyStarFilter();});
 document.getElementById('reset').addEventListener('click',()=>{if(confirm('Clear all progress in this browser?')){state={};save();location.reload();}});
 function esc(s){return (s+'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-let QUIZ={};fetch('quizzes.json').then(r=>r.ok?r.json():{}).then(j=>{QUIZ=j;}).catch(()=>{});
+let QUIZ={};fetch('quizzes.json?v=d05c776b5d',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{QUIZ=j;}).catch(()=>{});
 document.querySelectorAll('.quizbtn').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
  const id=b.dataset.qid;const box=document.querySelector('.quizbox[data-box="'+id+'"]');
  if(box.classList.contains('open')){box.classList.remove('open');return;}
